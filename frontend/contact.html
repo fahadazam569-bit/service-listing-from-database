@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — ServiceHub</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header class="header">
+      <nav class="navbar">
+        <a class="nav-brand" href="index.html">
+          <i class="fas fa-cubes"></i><span>ServiceHub</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+        <button class="nav-cta" id="quoteBtn">Get a Quote</button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="hero-bg"></div>
+      <div class="page-hero-content">
+        <span class="hero-badge">Get In Touch</span>
+        <h1 class="page-hero-title">Let's Build Something <span>Together</span></h1>
+        <p class="page-hero-subtitle">Whether you have a project in mind or just want to explore possibilities — we'd love to hear from you.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section">
+      <div class="container">
+        <div class="contact-layout">
+
+          <!-- INFO SIDEBAR -->
+          <div class="contact-info">
+            <h2 class="contact-info-title">Contact <span>Information</span></h2>
+            <p class="contact-info-sub">Fill out the form and our team will get back to you within 24 hours.</p>
+
+            <div class="contact-details">
+              <div class="contact-item">
+                <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+                <div>
+                  <strong>Email</strong>
+                  <span>fadibaloch55@gmail.com</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+                <div>
+                  <strong>Phone</strong>
+                  <span>+92 3322375372</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div>
+                  <strong>Office</strong>
+                  <span>Quetta, Pakistan</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+                <div>
+                  <strong>Hours</strong>
+                  <span>Mon – Fri, 9AM – 6PM </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-socials">
+              <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+              <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+
+          <!-- CONTACT FORM -->
+          <div class="contact-form-wrapper">
+            <form class="contact-form" id="contactForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="firstName">First Name</label>
+                  <input type="text" id="firstName" placeholder="First Name" required />
+                </div>
+                <div class="form-group">
+                  <label for="lastName">Last Name</label>
+                  <input type="text" id="lastName" placeholder="Last Name" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">Email Address</label>
+                  <input type="email" id="email" placeholder="Email@example.com" required />
+                </div>
+                <div class="form-group">
+                  <label for="phone">Phone (optional)</label>
+                  <input type="tel" id="phone" placeholder="+925588741024" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="service">Service Interested In</label>
+                <select id="service">
+                  <option value="">Select a service...</option>
+                  <option>Web Design & Development</option>
+                  <option>Mobile App Development</option>
+                  <option>Cloud Infrastructure & DevOps</option>
+                  <option>UI/UX Design</option>
+                  <option>SEO & Digital Marketing</option>
+                  <option>Cybersecurity Consulting</option>
+                  <option>Data Analytics & BI</option>
+                  <option>AI & Machine Learning</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="budget">Estimated Budget</label>
+                <select id="budget">
+                  <option value="">Select budget range...</option>
+                  <option>Under 1,000</option>
+                  <option>1,000 – 5,000</option>
+                  <option>5,000 – 10,000</option>
+                  <option>10,000 – 50,000</option>
+                  <option>50,000+</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="message">Project Description</label>
+                <textarea id="message" placeholder="Tell us about your project, goals, and any specific requirements..." rows="5" required></textarea>
+              </div>
+
+              <div class="form-check">
+                <input type="checkbox" id="agree" required />
+                <label for="agree">I agree to the <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a></label>
+              </div>
+
+              <button type="submit" class="btn-primary btn-full" id="submitBtn">
+                <i class="fas fa-paper-plane"></i> Send Message
+              </button>
+            </form>
+
+            <!-- Success toast -->
+            <div class="form-success" id="formSuccess" style="display:none">
+              <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+              <h3>Message Sent!</h3>
+              <p>Thank you for reaching out. We'll get back to you within 24 hours.</p>
+              <button class="btn-primary" onclick="resetForm()" style="margin-top:16px">Send Another</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP PLACEHOLDER -->
+    <section class="map-section">
+      <div class="map-placeholder">
+        <i class="fas fa-map-marked-alt"></i>
+        <span>Quetta, Pakistan</span>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-label">Quick Answers</span>
+          <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question">How long does a typical project take? <i class="fas fa-chevron-down"></i></button>
+            <div class="faq-answer">Project timelines vary by scope. A standard website takes 2–4 weeks, while complex applications can take 3–6 months. We'll provide a detailed timeline during our initial consultation.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">Do you offer post-launch support? <i class="fas fa-chevron-down"></i></button>
+            <div class="faq-answer">Yes! We offer flexible support packages ranging from basic maintenance (bug fixes, updates) to full managed services. All projects include 30 days of free post-launch support.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">What is your development process? <i class="fas fa-chevron-down"></i></button>
+            <div class="faq-answer">We follow an Agile methodology: Discovery → Design → Development → Testing → Launch → Support. You'll receive regular updates and have access to a project dashboard throughout.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">Can I request changes during development? <i class="fas fa-chevron-down"></i></button>
+            <div class="faq-answer">Absolutely. We build in revision cycles at each milestone. Significant scope changes are handled through a transparent change order process to keep budgets predictable.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand"><i class="fas fa-cubes"></i><span>ServiceHub</span></div>
+        <p>© 2025 ServiceHub. All rights reserved.</p>
+        <div class="footer-socials">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- QUOTE MODAL (reused) -->
+    <div class="modal-overlay" id="quoteOverlay">
+      <div class="modal" id="quoteModal">
+        <button class="modal-close" id="quoteClose"><i class="fas fa-times"></i></button>
+        <div class="modal-content">
+          <div class="quote-modal-header">
+            <div class="modal-icon"><i class="fas fa-paper-plane"></i></div>
+            <div>
+              <h2>Get a Free Quote</h2>
+              <p style="color:var(--text-muted);font-size:0.85rem">We'll get back to you within 24 hours</p>
+            </div>
+          </div>
+          <form class="quote-form" id="quoteForm">
+            <div class="form-row">
+              <div class="form-group"><label>Full Name</label><input type="text" placeholder="Full Name" required /></div>
+              <div class="form-group"><label>Email Address</label><input type="email" placeholder="Email" required /></div>
+            </div>
+            <div class="form-group"><label>Service Needed</label>
+              <select><option value="">Select a service...</option><option>Web Development</option><option>Mobile App</option><option>Design</option><option>Other</option></select>
+            </div>
+            <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your project..." rows="4"></textarea></div>
+            <button type="submit" class="btn-primary">Send Request <i class="fas fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/nav.js"></script>
+    <script>
+      // Contact form submission
+      document.getElementById("contactForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const btn = document.getElementById("submitBtn");
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        btn.disabled = true;
+        setTimeout(() => {
+          document.getElementById("contactForm").style.display = "none";
+          document.getElementById("formSuccess").style.display = "flex";
+        }, 1500);
+      });
+
+      function resetForm() {
+        document.getElementById("contactForm").reset();
+        document.getElementById("contactForm").style.display = "block";
+        document.getElementById("formSuccess").style.display = "none";
+        const btn = document.getElementById("submitBtn");
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+        btn.disabled = false;
+      }
+
+      // FAQ accordion
+      document.querySelectorAll(".faq-question").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".faq-item");
+          const isOpen = item.classList.contains("open");
+          document.querySelectorAll(".faq-item").forEach(i => i.classList.remove("open"));
+          if (!isOpen) item.classList.add("open");
+        });
+      });
+    </script>
+  </body>
+</html>

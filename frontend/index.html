@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Services</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <nav class="navbar">
+        <a class="nav-brand" href="index.html">
+          <i class="fas fa-cubes"></i>
+          <span>ServiceHub</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="nav-cta" id="quoteBtn">Get a Quote</button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <span class="hero-badge">What We Offer</span>
+        <h1 class="hero-title">Powerful Services<br /><span>Built for Growth</span></h1>
+        <p class="hero-subtitle">
+          Explore our comprehensive suite of technology and design services crafted to help your
+          business thrive in the digital era.
+        </p>
+        <div class="hero-search">
+          <i class="fas fa-search"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search services..."
+            autocomplete="off"
+          />
+          <button id="clearSearch" class="clear-btn" style="display: none">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" id="totalCount">0</span><span>Services</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">50+</span><span>Clients</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">5★</span><span>Rating</span></div>
+      </div>
+    </section>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+      <!-- Category Filter Bar -->
+      <div class="filter-section">
+        <div class="filter-header">
+          <h2 class="filter-title">Browse by Category</h2>
+          <span class="results-count" id="resultsCount"></span>
+        </div>
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" data-category="all">
+            <i class="fas fa-th-large"></i> All
+          </button>
+          <!-- Dynamic tabs injected here -->
+        </div>
+      </div>
+
+      <!-- Loading Spinner -->
+      <div class="spinner-wrapper" id="spinner">
+        <div class="spinner">
+          <div class="spinner-ring"></div>
+          <div class="spinner-ring"></div>
+          <div class="spinner-ring"></div>
+        </div>
+        <p class="spinner-text">Fetching services...</p>
+      </div>
+
+      <!-- Error State -->
+      <div class="error-state" id="errorState" style="display: none">
+        <div class="error-icon"><i class="fas fa-exclamation-triangle"></i></div>
+        <h3>Something went wrong</h3>
+        <p id="errorMessage">Unable to load services. Please try again.</p>
+        <button class="retry-btn" id="retryBtn">
+          <i class="fas fa-redo"></i> Try Again
+        </button>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState" style="display: none">
+        <div class="empty-icon"><i class="fas fa-search-minus"></i></div>
+        <h3>No services found</h3>
+        <p>Try a different category or search term.</p>
+        <button class="retry-btn" id="resetBtn">
+          <i class="fas fa-refresh"></i> Reset Filters
+        </button>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="services-grid" id="servicesGrid"></div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination" style="display: none">
+        <button class="page-btn" id="prevBtn" disabled>
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="page-numbers" id="pageNumbers"></div>
+        <button class="page-btn" id="nextBtn">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </main>
+
+    <!-- ===== SERVICE DETAIL MODAL ===== -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal" id="serviceModal" role="dialog" aria-modal="true">
+        <button class="modal-close" id="modalClose" aria-label="Close modal">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="modal-content" id="modalContent">
+          <!-- Injected dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <i class="fas fa-cubes"></i>
+          <span>ServiceHub</span>
+        </div>
+        <p>© 2025 ServiceHub. All rights reserved.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- QUOTE MODAL -->
+    <div class="modal-overlay" id="quoteOverlay">
+      <div class="modal" id="quoteModal">
+        <button class="modal-close" id="quoteClose"><i class="fas fa-times"></i></button>
+        <div class="modal-content">
+          <div class="quote-modal-header">
+            <div class="modal-icon"><i class="fas fa-paper-plane"></i></div>
+            <div>
+              <h2>Get a Free Quote</h2>
+              <p style="color:var(--text-muted);font-size:0.85rem">We'll get back to you within 24 hours</p>
+            </div>
+          </div>
+          <form class="quote-form" id="quoteForm">
+            <div class="form-row">
+              <div class="form-group"><label>Full Name</label><input type="text" placeholder="John Doe" required /></div>
+              <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@example.com" required /></div>
+            </div>
+            <div class="form-group"><label>Service Needed</label>
+              <select>
+                <option value="">Select a service...</option>
+                <option>Web Design & Development</option>
+                <option>Mobile App Development</option>
+                <option>Cloud Infrastructure</option>
+                <option>UI/UX Design</option>
+                <option>SEO & Marketing</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your project..." rows="4"></textarea></div>
+            <button type="submit" class="btn-primary">Send Request <i class="fas fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/nav.js"></script>
+  </body>
+</html>
